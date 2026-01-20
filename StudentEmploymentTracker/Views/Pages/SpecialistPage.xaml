@@ -1,0 +1,50 @@
+﻿<Page x:Class="StudentEmploymentTracker.Pages.SpecialistPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Анкеты студентов">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Анкеты студентов" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <!-- Поиск -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="SearchBox" Width="200" Height="30" Margin="0,0,10,0"
+                     TextChanged="SearchBox_TextChanged"
+                     Tag="Поиск по ФИО..."/>
+            <Button Content="Очистить" Click="ClearSearch_Click" Height="30" Width="90"/>
+        </StackPanel>
+
+        <!-- Фильтры -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Фильтр:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <CheckBox x:Name="ApprovedFilter" Content="Одобрена" Checked="Filter_Changed" Unchecked="Filter_Changed" Margin="0,0,10,0"/>
+            <CheckBox x:Name="SentFilter" Content="Отправлена" Checked="Filter_Changed" Unchecked="Filter_Changed" Margin="0,0,10,0"/>
+            <CheckBox x:Name="DraftFilter" Content="Черновик" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+        </StackPanel>
+
+        <!-- Кнопки управления (только для админа) -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="AddButton" Content="Добавить" Click="AddButton_Click" Height="30" Width="90" Margin="0,0,10,0"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Click="DeleteButton_Click" Height="30" Width="90"/>
+        </StackPanel>
+
+        <!-- Таблица -->
+        <DataGrid x:Name="QuestionnairesGrid" Grid.Row="4"
+                  AutoGenerateColumns="False" IsReadOnly="False" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="Группа" Binding="{Binding GroupName}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding SubmissionDate, StringFormat=d}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

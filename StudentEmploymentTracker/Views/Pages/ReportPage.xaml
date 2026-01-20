@@ -1,0 +1,15 @@
+﻿<Page x:Class="StudentEmploymentTracker.Pages.ReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Отчёт по занятости">
+    <Grid>
+        <Button Content="Сформировать отчёт"
+                Click="ShowReport_Click"
+                Height="40"
+                Width="200"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="16"
+                FontWeight="SemiBold"/>
+    </Grid>
+</Page>
